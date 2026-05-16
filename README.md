@@ -25,6 +25,7 @@ Each project ships its own README with precise permission rationales plus how to
 ```bash
 ./install-all.sh
 ./build-all.sh
+./develop-all.sh
 ./verify-all.sh
 ```
 
@@ -52,6 +53,7 @@ If Atlas blocks unpacking, duplicate the same folders inside **Chrome**.
 |--------|---------|
 | `./install-all.sh` | Runs `npm install` for every extension |
 | `./build-all.sh` | Runs `npm run build` (TypeScript compile + asset copy) |
+| `./develop-all.sh` | Builds all extensions once, then runs `npm run watch` for each |
 | `./verify-all.sh` | `npm test` per project _and_ checks `dist/manifest.json` |
 
 ## Path notes worth repeating
