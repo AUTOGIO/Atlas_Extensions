@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Finance Research Capture · Options</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 16px;
+        color-scheme: light dark;
+      }
+      textarea,
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+        border-radius: 8px;
+      }
+      button {
+        margin-top: 8px;
+        margin-right: 8px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .hint {
+        font-size: 12px;
+        opacity: 0.76;
+      }
+      #ostat {
+        min-height: 18px;
+        color: #b45309;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Finance Research Capture</h1>
+    <p class="hint">
+      MV3 extensions cannot silently write arbitrary macOS folders. Use the Downloads subtree fallback unless you explicitly link an
+      Obsidian / vault directory via <code>showDirectoryPicker</code> below.
+      Target repo path referenced in README:
+      <code>Atlas_Extensions/exports/finance-research</code> resolves under your browser Downloads hierarchy when using fallback.
+    </p>
+
+    <h2>Obsidian / vault linkage</h2>
+    <p id="vaultLine"></p>
+    <button type="button" id="pickVault">Choose writable vault folder…</button>
+    <button type="button" id="clearVault">Unlink vault</button>
+    <p class="hint">Notes append under the subfolder name on the next field.</p>
+    <label for="vaultSub">Vault subfolder (created if missing)</label>
+    <input id="vaultSub" type="text" />
+
+    <h2>Downloads fallback</h2>
+    <label for="dlSubpath">Downloads-relative subfolder</label>
+    <input id="dlSubpath" type="text" />
+    <button type="button" id="saveDl">Save download path preference</button>
+
+    <h2>Optional reference paths</h2>
+    <label for="vaultHint">Obsidian vault reminder (informational)</label>
+    <textarea id="vaultHint" rows="3"></textarea>
+    <button type="button" id="saveHint">Save reminder</button>
+
+    <p id="ostat"></p>
+    <script type="module" src="../options.js"></script>
+  </body>
+</html>

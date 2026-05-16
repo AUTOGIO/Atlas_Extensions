@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tab Compression — Options</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 16px;
+        color-scheme: light dark;
+      }
+      button {
+        margin-right: 8px;
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Storage &amp; Obsidian</h1>
+    <p id="vaultLine"></p>
+    <button type="button" id="pickVault">Choose Obsidian vault folder…</button>
+    <button type="button" id="clearVault">Unlink vault</button>
+    <p>
+      Chrome cannot write arbitrary absolute paths. Granting a folder stores a handle locally (IndexedDB) so
+      snapshots can save into <code>Atlas Snapshots/</code> inside that vault.
+    </p>
+    <h2>Downloads fallback</h2>
+    <p>If no vault is linked, “Save .md” triggers a download relative to your default Downloads directory.</p>
+    <label>
+      Subpath under Downloads
+      <input id="subpath" />
+    </label>
+    <button type="button" id="saveSub">Save subpath</button>
+    <p id="ostat"></p>
+    <script type="module" src="../options.js"></script>
+  </body>
+</html>

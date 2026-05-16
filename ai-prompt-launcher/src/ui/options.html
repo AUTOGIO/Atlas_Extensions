@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AI Prompt Launcher — Library</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 240px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-right: 8px;
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Prompt library</h1>
+    <p>Export or import JSON. Stored only in local extension storage.</p>
+    <textarea id="out"></textarea>
+    <div>
+      <button type="button" id="export">Export from storage</button>
+      <button type="button" id="import">Import into storage</button>
+      <button type="button" id="reset">Reset to defaults</button>
+    </div>
+    <p id="ostatus"></p>
+    <script type="module" src="../options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>GitHub Repo Radar</title>
+    <style>
+      :root {
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 10px;
+        width: min(560px, 96vw);
+        box-sizing: border-box;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 6px;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 8px;
+        padding: 6px;
+      }
+      pre {
+        background: color-mix(in oklab, Canvas 92%, CanvasText 4%);
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 11px;
+        white-space: pre-wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 6px;
+        margin-top: 8px;
+      }
+      button {
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+        cursor: pointer;
+        background: color-mix(in oklab, Canvas 95%, CanvasText 3%);
+      }
+      button.primary {
+        background: #1d4ed8;
+        color: #eef2ff;
+        border-color: #1e40af;
+      }
+      .hint {
+        font-size: 11px;
+        opacity: 0.74;
+      }
+      #prompt {
+        min-height: 150px;
+        font-family: ui-monospace, monospace;
+      }
+      #md {
+        min-height: 150px;
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>GitHub Repo Radar</h1>
+    <p class="hint">
+      Works on github.com repos only. Parsing runs fully in-browser — skim DOM for manifests + README excerpts, assemble an audit prompt bundle.
+      Nothing is transmitted automatically.
+    </p>
+    <pre id="overview">Loading…</pre>
+    <div class="grid">
+      <button type="button" id="refresh" class="primary">Rescan GitHub tab</button>
+      <button type="button" id="copyPrompt">Copy audit prompt</button>
+      <button type="button" id="copyMd">Copy dossier Markdown</button>
+      <button type="button" id="saveMd">Export Markdown file</button>
+    </div>
+    <label class="hint" for="prompt" style="display: block; margin-top: 8px">Prepared auditor prompt</label>
+    <textarea id="prompt" spellcheck="false"></textarea>
+    <label class="hint" for="md" style="display: block; margin-top: 8px">Full Markdown dossier</label>
+    <textarea id="md" spellcheck="false"></textarea>
+    <p id="stat" class="hint" style="min-height:16px;"></p>
+
+    <script type="module" src="../popup.js"></script>
+  </body>
+</html>

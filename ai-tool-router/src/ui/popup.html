@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AI Tool Router</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color-scheme: light dark;
+      }
+      body {
+        width: 380px;
+        margin: 0;
+        padding: 10px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      label.block {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 4px 0;
+        font-size: 13px;
+      }
+      textarea,
+      select,
+      input[type="text"] {
+        box-sizing: border-box;
+      }
+      #task {
+        width: 100%;
+        margin-top: 6px;
+        min-height: 70px;
+        border-radius: 8px;
+        padding: 6px;
+      }
+      .panel {
+        border: 1px solid color-mix(in oklab, CanvasText 14%, transparent);
+        border-radius: 10px;
+        padding: 8px;
+        margin-top: 8px;
+        background: color-mix(in oklab, Canvas 97%, CanvasText 2%);
+      }
+      .muted {
+        font-size: 11px;
+        opacity: 0.78;
+      }
+      #promptOut {
+        width: 100%;
+        margin-top: 6px;
+        min-height: 120px;
+        border-radius: 8px;
+        padding: 6px;
+        font-size: 12px;
+      }
+      #reco {
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      #reason {
+        font-size: 12px;
+        margin-top: 4px;
+        line-height: 1.35;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .toolbar button {
+        width: 100%;
+        padding: 6px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+        cursor: pointer;
+      }
+      .primary {
+        background: #14532d;
+        color: #ecfdf5;
+        border-color: #166534;
+      }
+      #stat {
+        font-size: 11px;
+        min-height: 14px;
+        margin-top: 6px;
+        color: #b45309;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>AI Tool Router</h1>
+    <p class="muted">Three routing lanes + architecture nuance · local-only storage · no telemetry.</p>
+
+    <div class="panel">
+      <label class="block"><input type="checkbox" id="qCoding" /> Is this coding?</label>
+      <label class="block"><input type="checkbox" id="qResearch" /> Is this research?</label>
+      <label class="block"><input type="checkbox" id="qLocal" /> Is this local automation?</label>
+      <label class="block"><input type="checkbox" id="arch" /> Architecture / large refactor emphasis?</label>
+      <textarea id="task" placeholder="Describe the objective to route…"></textarea>
+      <button type="button" id="rerouteBtn" class="primary" style="width:100%;margin-top:6px;border-radius:8px;">
+        Recommend tool
+      </button>
+      <div id="reco"></div>
+      <div id="reason" class="muted"></div>
+
+      <div class="toolbar">
+        <label class="muted" for="selTool">Override recommendation</label>
+        <select id="selTool" style="width:100%;padding:6px;border-radius:8px;"></select>
+
+        <div class="grid">
+          <button type="button" id="copyBtn">Copy prompt</button>
+          <button type="button" id="openBtn">Open tool</button>
+        </div>
+      </div>
+      <textarea id="promptOut" placeholder="Rendered prompt preview…"></textarea>
+    </div>
+
+    <p class="muted" style="margin-top:8px">
+      <a href="options.html" target="_blank">Edit URLs, templates &amp; overrides</a>
+    </p>
+    <p id="stat"></p>
+
+    <script type="module" src="../popup.js"></script>
+  </body>
+</html>

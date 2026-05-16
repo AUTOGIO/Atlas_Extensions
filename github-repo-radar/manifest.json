@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Repo Radar",
+  "description": "Local-only GitHub repo heuristics, README skim, audit prompt drafting — no uploads.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["tabs"],
+  "host_permissions": ["https://github.com/*"],
+  "action": {
+    "default_title": "GitHub Repo Radar",
+    "default_popup": "ui/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

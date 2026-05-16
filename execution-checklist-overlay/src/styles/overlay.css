@@ -1,0 +1,125 @@
+.eko-shell {
+  position: fixed;
+  inset: auto 12px 12px auto;
+  z-index: 2147483000;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: CanvasText;
+  background: Canvas;
+}
+
+.eko-collapsed button {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, CanvasText 18%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, #22c55e 18%, Canvas),
+    color-mix(in oklab, #0f766e 12%, Canvas)
+  );
+}
+
+.eko-panel {
+  width: min(340px, 92vw);
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  background: Canvas;
+}
+
+.eko-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in oklab, CanvasText 14%, transparent);
+}
+
+.eko-panel h2 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.eko-meta {
+  font-size: 10px;
+  opacity: 0.74;
+}
+
+.eko-fields {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+label.eko-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+label.eko-field span {
+  font-weight: 600;
+}
+
+textarea.eko-input {
+  resize: vertical;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, CanvasText 15%, transparent);
+  padding: 6px;
+  font-size: 12px;
+  background: color-mix(in oklab, Canvas 96%, CanvasText 2%);
+  color: inherit;
+}
+
+.eko-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+.eko-controls button {
+  flex: 1;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+  font-size: 12px;
+  cursor: pointer;
+  background: color-mix(in oklab, Canvas 94%, CanvasText 3%);
+}
+
+.eko-controls button.primary {
+  background: #14532d;
+  color: #ecfdf5;
+  border-color: #166534;
+}
+
+.eko-warn {
+  margin: 0 10px 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(254, 242, 242, 0.8);
+  color: #991b1b;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+@media (prefers-color-scheme: dark) {
+  .eko-warn {
+    background: rgba(127, 29, 29, 0.35);
+    color: #fecaca;
+  }
+}
+
+.eko-muted {
+  font-size: 10px;
+  opacity: 0.75;
+}

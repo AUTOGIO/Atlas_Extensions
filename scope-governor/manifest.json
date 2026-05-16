@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Scope Governor",
+  "description": "Stops research tasks from turning into endless tab spirals — local heuristics, no analytics.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "tabs", "alarms", "scripting", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Scope Governor",
+    "default_popup": "ui/popup.html"
+  },
+  "options_page": "ui/options.html",
+  "commands": {
+    "open-scope-prompt": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y",
+        "mac": "Alt+Shift+Y"
+      },
+      "description": "Open scope prompt on the active tab"
+    },
+    "pause-research": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "Pause research interventions for 15 minutes"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/gate.html", "styles/overlay.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

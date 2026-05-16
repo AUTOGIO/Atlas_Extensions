@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI Tool Router",
+  "description": "Local-first routing helper: ChatGPT vs Claude vs Cursor vs Desktop Commander vs Perplexity.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AI Tool Router",
+    "default_popup": "ui/popup.html"
+  },
+  "options_page": "ui/options.html"
+}

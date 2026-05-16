@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AI Tool Router · Options</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 16px;
+        color-scheme: light dark;
+      }
+      section {
+        border: 1px solid color-mix(in oklab, CanvasText 12%, transparent);
+        border-radius: 10px;
+        padding: 12px;
+        margin-top: 12px;
+      }
+      .grid-two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 8px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+      }
+      .rule {
+        border: 1px dashed color-mix(in oklab, CanvasText 18%, transparent);
+        border-radius: 8px;
+        padding: 8px;
+        margin-top: 8px;
+      }
+      .tiny {
+        font-size: 11px;
+        opacity: 0.76;
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .row-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+        align-items: center;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 200px;
+        font-family: ui-monospace, monospace;
+      }
+      button {
+        margin-top: 8px;
+        margin-right: 8px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      #ostat {
+        min-height: 18px;
+        color: #b45309;
+      }
+      select {
+        width: auto;
+      }
+      .hint {
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>AI Tool Router · Local settings</h1>
+    <p class="hint">
+      Everything persists in <code>chrome.storage.local</code> only. Customize links for apps that expose web entry points —
+      Desktop Commander may not have one; paste a handbook URL from your machine if preferred.
+    </p>
+
+    <section>
+      <h2>Open-tool URLs</h2>
+      <div class="grid-two">
+        <div>
+          <label for="urlChatgpt">ChatGPT</label>
+          <input type="text" id="urlChatgpt" autocomplete="off" />
+        </div>
+        <div>
+          <label for="urlClaude">Claude</label>
+          <input type="text" id="urlClaude" autocomplete="off" />
+        </div>
+        <div>
+          <label for="urlCursor">Cursor</label>
+          <input type="text" id="urlCursor" autocomplete="off" />
+        </div>
+        <div>
+          <label for="urlDc">Desktop Commander</label>
+          <input type="text" id="urlDc" autocomplete="off" />
+        </div>
+        <div>
+          <label for="urlPerplexity">Perplexity</label>
+          <input type="text" id="urlPerplexity" autocomplete="off" />
+        </div>
+      </div>
+      <p class="tiny">Fields save on blur/change individually.</p>
+    </section>
+
+    <section>
+      <h2>Override routing table</h2>
+      <button type="button" id="addRule">Add rule</button>
+      <button type="button" id="persistRules">Save overrides</button>
+      <div id="forms"></div>
+    </section>
+
+    <section>
+      <h2>Prompt templates</h2>
+      <label for="tmplTool">Blueprint</label>
+      <select id="tmplTool"></select>
+      <textarea id="tmplArea" placeholder="Supports {{task}} tokens."></textarea>
+      <button type="button" id="tmplSave">Save blueprint</button>
+      <button type="button" id="resetAll">Reset everything</button>
+      <p class="tiny" id="ostat"></p>
+    </section>
+
+    <script type="module" src="../options.js"></script>
+  </body>
+</html>

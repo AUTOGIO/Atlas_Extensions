@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Finance Research Capture",
+  "description": "Save article metadata into GMC-style finance notes — Markdown only, local vault or Downloads subtree.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "downloads", "tabs", "activeTab"],
+  "action": {
+    "default_title": "Finance Research Capture",
+    "default_popup": "ui/popup.html"
+  },
+  "options_page": "ui/options.html"
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Finance Research Capture</title>
+    <style>
+      body {
+        width: min(460px, 96vw);
+        margin: 0;
+        padding: 10px;
+        font-family: system-ui, sans-serif;
+        color-scheme: light dark;
+        box-sizing: border-box;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 6px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 3px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        padding: 5px;
+        font-size: 12px;
+      }
+      textarea {
+        min-height: 56px;
+        resize: vertical;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      button {
+        flex: 1;
+        min-width: 120px;
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in oklab, CanvasText 14%, transparent);
+        cursor: pointer;
+        background: color-mix(in oklab, Canvas 95%, CanvasText 3%);
+      }
+      button.primary {
+        background: #1d4ed8;
+        border-color: #1e40af;
+        color: #eff6ff;
+      }
+      #pstat {
+        min-height: 16px;
+        font-size: 11px;
+        color: #b45309;
+        margin-top: 6px;
+      }
+      .hint {
+        font-size: 10px;
+        opacity: 0.74;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="font-size:14px;margin:0 0 4px;">Finance capture</h1>
+    <p class="hint">Local Markdown only · never sent to Atlas cloud · prefers vault from Options otherwise Downloads subtree.</p>
+    <label for="title">Title</label>
+    <input id="title" type="text" autocomplete="off" />
+
+    <div class="row">
+      <div>
+        <label for="domain">Source / domain</label>
+        <input id="domain" type="text" autocomplete="off" />
+      </div>
+      <div>
+        <label for="capturedAt">Captured (ISO)</label>
+        <input id="capturedAt" type="text" autocomplete="off" />
+      </div>
+    </div>
+
+    <label for="url">URL</label>
+    <input id="url" type="url" readonly />
+
+    <div class="row">
+      <div>
+        <label for="classification">Classification</label>
+        <select id="classification"></select>
+      </div>
+      <div>
+        <label for="tags">Tags (comma-separated)</label>
+        <input id="tags" type="text" autocomplete="off" />
+      </div>
+    </div>
+
+    <label for="thesis">Thesis</label>
+    <textarea id="thesis"></textarea>
+
+    <label for="facts">Key facts</label>
+    <textarea id="facts"></textarea>
+
+    <label for="risks">Risks (detail)</label>
+    <textarea id="risks"></textarea>
+
+    <label for="followUp">Follow-up</label>
+    <textarea id="followUp"></textarea>
+
+    <label for="note">Analyst note</label>
+    <textarea id="note"></textarea>
+
+    <div class="toolbar">
+      <button type="button" id="copyMd" class="primary">Copy Markdown</button>
+      <button type="button" id="saveMd">Save / download</button>
+      <button type="button" id="refreshTab">Reload page fields</button>
+    </div>
+    <p id="pstat"></p>
+    <p class="hint"><a href="options.html" target="_blank">Exports &amp; Obsidian vault</a></p>
+    <script type="module" src="../popup.js"></script>
+  </body>
+</html>

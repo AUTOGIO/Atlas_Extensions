@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tab Compression</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color-scheme: light dark;
+      }
+      body {
+        width: 420px;
+        margin: 0;
+        padding: 10px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 6px;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 220px;
+        font-size: 12px;
+        font-family: ui-monospace, monospace;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      button {
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      #pstatus {
+        font-size: 11px;
+        margin-top: 6px;
+        min-height: 14px;
+      }
+      a {
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tab Compression Console</h1>
+    <textarea id="preview" readonly></textarea>
+    <div class="row">
+      <button type="button" id="reload">Refresh</button>
+      <button type="button" id="copy">Copy</button>
+      <button type="button" id="save">Save .md</button>
+    </div>
+    <div id="pstatus"></div>
+    <p><a href="options.html" target="_blank">Obsidian vault link</a></p>
+    <script type="module" src="../popup.js"></script>
+  </body>
+</html>
